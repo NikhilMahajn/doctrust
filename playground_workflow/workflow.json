@@ -1,0 +1,662 @@
+{
+  "id": "doctrust-marksheet-verification",
+  "name": "DocTrust academic marksheet verification",
+  "blocks": [
+    {
+      "id": "input_document",
+      "title": "Input marksheet",
+      "type": "document",
+      "expected": "academic marksheet",
+      "verify": true,
+      "onMismatch": "go",
+      "sample": null,
+      "fileName": null,
+      "after": []
+    },
+    {
+      "id": "parse_document",
+      "title": "Parse page",
+      "type": "parse",
+      "doc": "input_document",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "format": "md",
+      "when": null,
+      "after": [
+        "input_document"
+      ]
+    },
+    {
+      "id": "classify_document",
+      "title": "Classify document",
+      "type": "classify",
+      "doc": "input_document",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "labels": [
+        "academic_marksheet",
+        "unrelated_document"
+      ],
+      "descriptions": [
+        "An academic marksheet or grade card showing student identity, subjects, marks and totals.",
+        "Any other document such as an invoice, receipt, ID card, certificate, notice or blank page."
+      ],
+      "when": null,
+      "after": [
+        "parse_document"
+      ]
+    },
+    {
+      "id": "extract_marksheet",
+      "title": "Extract marksheet fields",
+      "type": "extract",
+      "doc": "input_document",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "student_name",
+          "kind": "str",
+          "hint": "Student name exactly as printed on the marksheet. Do not guess or infer missing text."
+        },
+        {
+          "key": "student_id",
+          "kind": "str",
+          "hint": "Student ID, roll number or enrolment number exactly as printed, preserving leading zeros and punctuation."
+        },
+        {
+          "key": "institution_name",
+          "kind": "str",
+          "hint": "Name of the school, college, university or board exactly as printed."
+        },
+        {
+          "key": "secondary_student_name",
+          "kind": "str",
+          "hint": "Student name if it appears a second time in another place on the document (for example header, footer or signature line), exactly as printed; use null if it appears only once."
+        },
+        {
+          "key": "secondary_student_id",
+          "kind": "str",
+          "hint": "Student ID or roll number if it appears a second time in another place on the document, exactly as printed; use null if it appears only once."
+        },
+        {
+          "key": "total_obtained",
+          "kind": "num",
+          "hint": "Declared total marks obtained from the summary or result line, not calculated from rows."
+        },
+        {
+          "key": "total_max",
+          "kind": "num",
+          "hint": "Declared maximum total marks from the summary or result line."
+        },
+        {
+          "key": "percentage",
+          "kind": "num",
+          "hint": "Declared percentage from the summary or result line, without the percent sign."
+        },
+        {
+          "key": "page_number",
+          "kind": "num",
+          "hint": "Highest printed page number visible on the supplied pages (for example 1 from 'Page 1 of 1', or 2 from 'Page 2 of 2'); use null if no page number is printed."
+        },
+        {
+          "key": "stated_total_pages",
+          "kind": "num",
+          "hint": "Total number of pages stated on the document (for example 1 from 'Page 1 of 1', or 2 from 'Page 1 of 2'); use null if no total page count is printed."
+        },
+        {
+          "key": "declared_total_credits",
+          "kind": "num",
+          "hint": "Declared total credits from the summary or result line; use null if credits are not shown."
+        }
+      ],
+      "tables": [
+        {
+          "key": "subjects",
+          "columns": [
+            {
+              "key": "subject_name",
+              "kind": "str",
+              "hint": "Subject or paper name exactly as printed."
+            },
+            {
+              "key": "max_marks",
+              "kind": "num",
+              "hint": "Maximum marks for this subject."
+            },
+            {
+              "key": "obtained_marks",
+              "kind": "num",
+              "hint": "Marks obtained for this subject."
+            },
+            {
+              "key": "credits",
+              "kind": "num",
+              "hint": "Credits for this subject; use null if credits are not shown."
+            }
+          ],
+          "hint": "Subject-wise marks table. Exclude header rows, total rows and remarks."
+        }
+      ],
+      "when": null,
+      "after": [
+        "classify_document"
+      ]
+    },
+    {
+      "id": "validate_marksheet",
+      "title": "Validate marksheet",
+      "type": "check",
+      "rules": [
+        {
+          "id": "identity-required",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.student_name) > 0 && count(extract_marksheet.student_id) > 0 && count(extract_marksheet.institution_name) > 0, 0, 1)",
+          "key": "required_identity_missing",
+          "label": "Required identity fields present"
+        },
+        {
+          "id": "totals-required",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(howmany(count(extract_marksheet.total_obtained) > 0, count(extract_marksheet.total_max) > 0, count(extract_marksheet.percentage) > 0) == 3, 0, 1)",
+          "key": "required_totals_missing",
+          "label": "Required total and percentage fields present"
+        },
+        {
+          "id": "total-within-max",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(howmany(count(extract_marksheet.total_obtained) > 0, count(extract_marksheet.total_max) > 0, extract_marksheet.total_obtained >= 0, extract_marksheet.total_max >= 0, extract_marksheet.total_obtained <= extract_marksheet.total_max) == 5, 0, 1)",
+          "key": "total_obtained_within_max",
+          "label": "Total obtained is non-negative and not above total maximum"
+        },
+        {
+          "id": "subjects-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.subjects[*].subject_name) > 0, 0, 1)",
+          "key": "subject_rows_missing",
+          "label": "Subject marks rows present"
+        },
+        {
+          "id": "subjects-complete",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.subjects[*].subject_name) > 0 && count(extract_marksheet.subjects[*].subject_name) == count(extract_marksheet.subjects[*].max_marks) && count(extract_marksheet.subjects[*].subject_name) == count(extract_marksheet.subjects[*].obtained_marks) && count(extract_marksheet.subjects[*].subject_name) > 0, 0, 1)",
+          "key": "subject_columns_incomplete",
+          "label": "Every subject row has name, maximum marks and obtained marks"
+        },
+        {
+          "id": "subject-marks-valid",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.subjects[*].subject_name) > 0 && howmany(extract_marksheet.subjects[*].max_marks >= 0) + howmany(extract_marksheet.subjects[*].obtained_marks >= 0) + howmany(extract_marksheet.subjects[*].obtained_marks <= extract_marksheet.subjects[*].max_marks) == 3 * count(extract_marksheet.subjects[*].subject_name), 0, 1)",
+          "key": "subject_marks_invalid",
+          "label": "Subject marks are non-negative and obtained marks do not exceed maximum marks"
+        },
+        {
+          "id": "subject-obtained-total",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.subjects[*].subject_name) > 0 && count(extract_marksheet.total_obtained) > 0 && abs(sum(extract_marksheet.subjects[*].obtained_marks) - extract_marksheet.total_obtained) <= 0.005, 0, 1)",
+          "key": "subject_obtained_total_mismatch",
+          "label": "Subject obtained marks sum equals declared total obtained"
+        },
+        {
+          "id": "subject-max-total",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.subjects[*].subject_name) > 0 && count(extract_marksheet.total_max) > 0 && abs(sum(extract_marksheet.subjects[*].max_marks) - extract_marksheet.total_max) <= 0.005, 0, 1)",
+          "key": "subject_max_total_mismatch",
+          "label": "Subject maximum marks sum equals declared total maximum"
+        },
+        {
+          "id": "percentage-matches",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.total_obtained) > 0 && count(extract_marksheet.total_max) > 0 && count(extract_marksheet.percentage) > 0 && extract_marksheet.total_obtained >= 0 && extract_marksheet.total_max > 0 && extract_marksheet.percentage >= 0 && extract_marksheet.percentage <= 100 && abs(round((extract_marksheet.total_obtained / extract_marksheet.total_max) * 100, 2) - extract_marksheet.percentage) <= 0.01, 0, 1)",
+          "key": "percentage_mismatch",
+          "label": "Percentage is within 0-100 and matches declared totals"
+        },
+        {
+          "id": "page-complete",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.page_number) > 0 && count(extract_marksheet.stated_total_pages) > 0 && extract_marksheet.page_number >= 1 && extract_marksheet.stated_total_pages >= 1 && extract_marksheet.page_number == extract_marksheet.stated_total_pages, 0, 1)",
+          "key": "page_incomplete",
+          "label": "Printed page number is present and matches stated total pages"
+        },
+        {
+          "id": "secondary-name",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.secondary_student_name) == 0, 0, if(extract_marksheet.secondary_student_name == extract_marksheet.student_name, 0, 1))",
+          "key": "secondary_name_conflict",
+          "label": "Secondary student name does not conflict with primary student name"
+        },
+        {
+          "id": "secondary-id",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.secondary_student_id) == 0, 0, if(extract_marksheet.secondary_student_id == extract_marksheet.student_id, 0, 1))",
+          "key": "secondary_id_conflict",
+          "label": "Secondary student ID does not conflict with primary student ID"
+        },
+        {
+          "id": "credits-total",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.declared_total_credits) == 0, 0, if(count(extract_marksheet.subjects[*].subject_name) > 0 && count(extract_marksheet.subjects[*].credits) == count(extract_marksheet.subjects[*].subject_name) && howmany(extract_marksheet.subjects[*].credits >= 0) == count(extract_marksheet.subjects[*].subject_name) && abs(sum(extract_marksheet.subjects[*].credits) - extract_marksheet.declared_total_credits) <= 0.005, 0, 1))",
+          "key": "credits_total_mismatch",
+          "label": "Declared total credits, when present, matches subject credits"
+        },
+        {
+          "id": "validation-aggregate",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "validate_marksheet.required_identity_missing + validate_marksheet.required_totals_missing + validate_marksheet.total_obtained_within_max + validate_marksheet.subject_rows_missing + validate_marksheet.subject_columns_incomplete + validate_marksheet.subject_marks_invalid + validate_marksheet.subject_obtained_total_mismatch + validate_marksheet.subject_max_total_mismatch + validate_marksheet.percentage_mismatch + validate_marksheet.page_incomplete + validate_marksheet.secondary_name_conflict + validate_marksheet.secondary_id_conflict + validate_marksheet.credits_total_mismatch",
+          "key": "validation_violation",
+          "label": "All deterministic marksheet validation checks pass"
+        }
+      ],
+      "when": null,
+      "after": [
+        "extract_marksheet"
+      ]
+    },
+    {
+      "id": "extract_evidence",
+      "title": "Extract evidence checks",
+      "type": "extract",
+      "doc": "input_document",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "document_legibility",
+          "kind": "str",
+          "hint": "Assess the supplied page images only and choose exactly one word: clear, low or unreadable. Use unreadable when the page text cannot be read at all (for example severe blur); use low when some values are difficult to read; use clear when all required fields are readable."
+        },
+        {
+          "key": "evidence_student_name",
+          "kind": "str",
+          "hint": "Visible supporting text for student_name, written as 'page N: \"exact visible text\"'. Use null if not visible."
+        },
+        {
+          "key": "evidence_student_id",
+          "kind": "str",
+          "hint": "Visible supporting text for student_id, written as 'page N: \"exact visible text\"'. Use null if not visible."
+        },
+        {
+          "key": "evidence_institution_name",
+          "kind": "str",
+          "hint": "Visible supporting text for institution_name, written as 'page N: \"exact visible text\"'. Use null if not visible."
+        },
+        {
+          "key": "evidence_total_obtained",
+          "kind": "str",
+          "hint": "Visible supporting text for total_obtained, written as 'page N: \"exact visible text\"'. Use null if not visible."
+        },
+        {
+          "key": "evidence_total_max",
+          "kind": "str",
+          "hint": "Visible supporting text for total_max, written as 'page N: \"exact visible text\"'. Use null if not visible."
+        },
+        {
+          "key": "evidence_percentage",
+          "kind": "str",
+          "hint": "Visible supporting text for percentage, written as 'page N: \"exact visible text\"'. Use null if not visible."
+        },
+        {
+          "key": "evidence_subjects",
+          "kind": "str",
+          "hint": "Visible supporting text for the subjects marks table, written as 'page N: \"exact visible text\"'. Use null if not visible."
+        },
+        {
+          "key": "evidence_page_marker",
+          "kind": "str",
+          "hint": "Visible text of the printed page marker, written as 'page N: \"exact visible text\"'. Use null if not visible."
+        },
+        {
+          "key": "evidence_credits",
+          "kind": "str",
+          "hint": "Visible supporting text for total credits, written as 'page N: \"exact visible text\"'. Use null if credits are absent or not visible."
+        },
+        {
+          "key": "evidence_conflicts",
+          "kind": "str",
+          "hint": "Describe any contradictory identity values or conflicting evidence, naming the conflicting fields and visible text; reply exactly 'none' when no conflict is visible. Do not invent conflicts."
+        },
+        {
+          "key": "low_confidence_fields",
+          "kind": "str",
+          "hint": "List the field names whose reading is uncertain or difficult to read, with the visible reason; reply exactly 'none' when every required reading is clear. Model confidence alone is not proof."
+        }
+      ],
+      "when": null,
+      "after": [
+        "validate_marksheet"
+      ]
+    },
+    {
+      "id": "evidence_review_notes",
+      "title": "Evidence verification notes",
+      "type": "followup",
+      "doc": "input_document",
+      "pages": {
+        "mode": "all",
+        "list": ""
+      },
+      "prompt": "Look directly at the supplied page images and verify the evidence for this academic marksheet. Compare the student identity, subject marks, totals, percentage, credits and page marker against the extracted JSON shown earlier. For each field, state the page number and a short visible quote. Explicitly flag any missing value, difficult-to-read value, low-confidence reading, contradictory value, or incomplete page. Distinguish a missing value from a confident zero. Never invent text or numbers, never rely on model confidence as proof, and do not accept uncertain values silently. Reply in plain structured text and mention the legibility clear, low, or unreadable.",
+      "useEarlier": true,
+      "when": null,
+      "after": [
+        "extract_evidence"
+      ]
+    },
+    {
+      "id": "verify_evidence",
+      "title": "Verify evidence",
+      "type": "check",
+      "rules": [
+        {
+          "id": "legibility-unreadable",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "howmany(extract_evidence.document_legibility == \"unreadable\", extract_evidence.document_legibility == \"blurred\", extract_evidence.document_legibility == \"illegible\")",
+          "key": "legibility_unreadable",
+          "label": "Document is not unreadable"
+        },
+        {
+          "id": "legibility-clear",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "1 - howmany(extract_evidence.document_legibility == \"clear\")",
+          "key": "legibility_not_clear",
+          "label": "Document legibility is clear"
+        },
+        {
+          "id": "evidence_student_name-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "1 - howmany(has(extract_evidence.evidence_student_name, \"page\"))",
+          "key": "evidence_student_name_present",
+          "label": "Evidence quote present for evidence_student_name"
+        },
+        {
+          "id": "evidence_student_id-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "1 - howmany(has(extract_evidence.evidence_student_id, \"page\"))",
+          "key": "evidence_student_id_present",
+          "label": "Evidence quote present for evidence_student_id"
+        },
+        {
+          "id": "evidence_institution_name-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "1 - howmany(has(extract_evidence.evidence_institution_name, \"page\"))",
+          "key": "evidence_institution_name_present",
+          "label": "Evidence quote present for evidence_institution_name"
+        },
+        {
+          "id": "evidence_total_obtained-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "1 - howmany(has(extract_evidence.evidence_total_obtained, \"page\"))",
+          "key": "evidence_total_obtained_present",
+          "label": "Evidence quote present for evidence_total_obtained"
+        },
+        {
+          "id": "evidence_total_max-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "1 - howmany(has(extract_evidence.evidence_total_max, \"page\"))",
+          "key": "evidence_total_max_present",
+          "label": "Evidence quote present for evidence_total_max"
+        },
+        {
+          "id": "evidence_percentage-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "1 - howmany(has(extract_evidence.evidence_percentage, \"page\"))",
+          "key": "evidence_percentage_present",
+          "label": "Evidence quote present for evidence_percentage"
+        },
+        {
+          "id": "evidence_subjects-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "1 - howmany(has(extract_evidence.evidence_subjects, \"page\"))",
+          "key": "evidence_subjects_present",
+          "label": "Evidence quote present for evidence_subjects"
+        },
+        {
+          "id": "evidence_page_marker-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "1 - howmany(has(extract_evidence.evidence_page_marker, \"page\"))",
+          "key": "evidence_page_marker_present",
+          "label": "Evidence quote present for evidence_page_marker"
+        },
+        {
+          "id": "evidence-credits-present",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(count(extract_marksheet.declared_total_credits) == 0, 0, 1 - howmany(has(extract_evidence.evidence_credits, \"page\")))",
+          "key": "evidence_credits_present",
+          "label": "Evidence quote present for declared credits when credits are present"
+        },
+        {
+          "id": "evidence-conflicts",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(howmany(has(extract_evidence.evidence_conflicts, \"none\"), has(extract_evidence.evidence_conflicts, \"no conflict\"), has(extract_evidence.evidence_conflicts, \"no contradict\")) > 0, 0, 1)",
+          "key": "evidence_conflicts_found",
+          "label": "No conflicting identity or evidence values reported"
+        },
+        {
+          "id": "evidence-low-confidence",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(howmany(has(extract_evidence.low_confidence_fields, \"none\"), has(extract_evidence.low_confidence_fields, \"no low\"), has(extract_evidence.low_confidence_fields, \"no uncertain\")) > 0, 0, 1)",
+          "key": "low_confidence_reported",
+          "label": "No difficult-to-read or uncertain field reported"
+        },
+        {
+          "id": "evidence-aggregate",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "verify_evidence.legibility_not_clear + verify_evidence.evidence_student_name_present + verify_evidence.evidence_student_id_present + verify_evidence.evidence_institution_name_present + verify_evidence.evidence_total_obtained_present + verify_evidence.evidence_total_max_present + verify_evidence.evidence_percentage_present + verify_evidence.evidence_subjects_present + verify_evidence.evidence_page_marker_present + verify_evidence.evidence_credits_present + verify_evidence.evidence_conflicts_found + verify_evidence.low_confidence_reported",
+          "key": "evidence_violation",
+          "label": "All evidence verification checks pass"
+        }
+      ],
+      "when": null,
+      "after": [
+        "evidence_review_notes"
+      ]
+    },
+    {
+      "id": "decision",
+      "title": "Final decision",
+      "type": "check",
+      "rules": [
+        {
+          "id": "abstain-check",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(classify_document.label == \"academic_marksheet\", if(verify_evidence.legibility_unreadable == 0, if(howmany(count(extract_marksheet.student_name) > 0, count(extract_marksheet.student_id) > 0) == 0, 1, 0), 1), 1)",
+          "key": "abstain_required",
+          "label": "No abstention condition applies"
+        },
+        {
+          "id": "review-check",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(decision.abstain_required == 1, 0, if(validate_marksheet.validation_violation + verify_evidence.evidence_violation > 0, 1, 0))",
+          "key": "review_required",
+          "label": "No validation or evidence violation requires human review"
+        },
+        {
+          "id": "decision-value",
+          "field": "",
+          "op": "equals",
+          "value": "ACCEPT",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "if(decision.abstain_required == 1, \"ABSTAIN\", if(decision.review_required == 1, \"SEND_FOR_REVIEW\", \"ACCEPT\"))",
+          "key": "decision",
+          "label": "Final decision is ACCEPT"
+        }
+      ],
+      "when": null,
+      "after": [
+        "verify_evidence"
+      ]
+    },
+    {
+      "id": "human_review",
+      "title": "Human review",
+      "type": "review",
+      "instruction": "The computed decision fact is exactly ACCEPT, SEND_FOR_REVIEW or ABSTAIN. Inspect the page images, extracted values, validation checks, evidence checks and evidence verification notes. Approve only when the visible evidence supports the recorded values and the decision is ACCEPT; edit fields only to correct clear transcription errors and let checks rerun; reject or stop when a value is uncertain, missing, conflicting or unreadable. Never silently approve uncertain values.",
+      "editable": true,
+      "when": null,
+      "after": [
+        "decision"
+      ]
+    }
+  ],
+  "version": 2
+}

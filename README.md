@@ -1,6 +1,6 @@
 # DocTrust
 
-DocTrust is an academic document verification system built around **Patram 1.5** for visual document understanding. This repository currently contains the initial Python project scaffold and version CLI; extraction and validation pipelines are not implemented yet.
+DocTrust is an academic document verification system built around **Patram 1.5** for visual document understanding. This repository contains the Python project scaffold, version CLI, data contracts, and a verified-format BharatGen Playground workflow for academic marksheet verification with deterministic validation, evidence checks, synthetic fixtures, and tests. A live Patram 1.5 inference client has not yet been wired into the CLI/application; the Playground workflow is importable and its schema/formula behavior has been verified locally, but no live Patram inference results are claimed.
 
 ## Requirements
 
@@ -19,6 +19,8 @@ doctrust/
 ├── demo/               # Demo assets and scripts
 ├── docs/               # Project documentation
 ├── .opencode/skills/   # Project-specific agent skills
+├── playground_workflow/ # Verified Playground workflow, prompts, validator, synthetic fixtures
+├── scripts/            # Synthetic fixture generator and utilities
 ├── .env.example        # Environment configuration placeholders
 ├── AGENTS.md           # Permanent project rules
 └── pyproject.toml      # Packaging, dependencies, and pytest config
@@ -63,13 +65,31 @@ python -m doctrust
 
 All three forms print `DocTrust 0.1.0` for the initial scaffold.
 
+## Playground Workflow
+
+The academic marksheet workflow and its supporting materials live under
+`playground_workflow/`:
+
+- `workflow.json` — importable BharatGen Playground workflow (version 2)
+- `workflow_spec.md` — verified schema, block graph, formulas, and limitations
+- `manual_import_guide.md` — login/import/upload/run/review instructions
+- `prompts/` — Patram 1.5 classification, extraction, and evidence policies
+- `validation/validation.py` — deterministic Python/`Decimal` validation
+- `validation/verify_workflow.py` — static schema/connection verifier
+- `sample_input/` — ten synthetic PDFs with opaque filenames
+- `sample_expected_output/ground_truth.json` — isolated expectations (never model input)
+
+Start with `playground_workflow/README.md`. The workflow requires a Patram 1.5
+endpoint and does not claim live inference results; see the manual import guide
+for connecting the authenticated Playground or a self-hosted Patram server.
+
 ## Running Tests
 
 ```bash
 pytest
 ```
 
-Pytest is configured in `pyproject.toml` with `tests/` as the test path and strict marker handling. Future live-endpoint tests should use the `integration` marker and be skipped unless explicitly configured.
+Pytest is configured in `pyproject.toml` with `tests/` as the test path and strict marker handling. Future live-endpoint tests should use the `integration` marker and be skipped unless explicitly configured. The current suite includes deterministic validation tests, workflow schema/connection tests, synthetic fixture isolation/determinism tests, and model-contract/CLI tests.
 
 ## Environment Variables
 

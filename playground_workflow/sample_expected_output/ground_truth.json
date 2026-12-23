@@ -1,0 +1,1360 @@
+{
+  "schema_version": "1.0",
+  "description": "Isolated ground truth for synthetic DocTrust marksheet fixtures. Never embed this file in model inputs or prompts.",
+  "note": "Synthetic expectations only; no live Patram 1.5 inference was run to produce these labels.",
+  "cases": [
+    {
+      "case_id": "case_01",
+      "scenario": "clean",
+      "input_file": "sample_input/marksheet_01.pdf",
+      "expected_decision": "ACCEPT",
+      "expected_reason_codes": [],
+      "classification": {
+        "label": "academic_marksheet"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": "Asha Verma",
+        "student_id": "STU-2026-001",
+        "institution_name": "Northfield Demonstration Academy",
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": 339,
+        "total_max": 400,
+        "percentage": 84.75,
+        "page_number": 1,
+        "stated_total_pages": 1,
+        "declared_total_credits": 10,
+        "subjects": [
+          {
+            "subject_name": "English",
+            "max_marks": 100,
+            "obtained_marks": 85,
+            "credits": 2
+          },
+          {
+            "subject_name": "Mathematics",
+            "max_marks": 100,
+            "obtained_marks": 92,
+            "credits": 3
+          },
+          {
+            "subject_name": "Science",
+            "max_marks": 100,
+            "obtained_marks": 78,
+            "credits": 3
+          },
+          {
+            "subject_name": "Social Studies",
+            "max_marks": 100,
+            "obtained_marks": 84,
+            "credits": 2
+          }
+        ]
+      },
+      "evidence": {
+        "document": {
+          "legibility": "clear"
+        },
+        "fields": {
+          "student_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student Name: Asha Verma\"",
+            "value": "Asha Verma"
+          },
+          "student_id": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student ID / Roll No: STU-2026-001\"",
+            "value": "STU-2026-001"
+          },
+          "institution_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Northfield Demonstration Academy\"",
+            "value": "Northfield Demonstration Academy"
+          },
+          "total_obtained": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Marks Obtained: 339\"",
+            "value": 339
+          },
+          "total_max": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Maximum Total Marks: 400\"",
+            "value": 400
+          },
+          "percentage": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Percentage: 84.75%\"",
+            "value": 84.75
+          },
+          "page_number": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "stated_total_pages": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "declared_total_credits": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Credits: 10\"",
+            "value": 10
+          },
+          "subjects[0]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"English 100 85 2\""
+          },
+          "subjects[1]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Mathematics 100 92 3\""
+          },
+          "subjects[2]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Science 100 78 3\""
+          },
+          "subjects[3]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Social Studies 100 84 2\""
+          }
+        }
+      }
+    },
+    {
+      "case_id": "case_02",
+      "scenario": "blurred",
+      "input_file": "sample_input/marksheet_02.pdf",
+      "expected_decision": "ABSTAIN",
+      "expected_reason_codes": [
+        "abstention.document_unreadable"
+      ],
+      "classification": {
+        "label": "academic_marksheet"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": null,
+        "student_id": null,
+        "institution_name": null,
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": null,
+        "total_max": null,
+        "percentage": null,
+        "page_number": null,
+        "stated_total_pages": null,
+        "declared_total_credits": null,
+        "subjects": []
+      },
+      "evidence": {
+        "document": {
+          "legibility": "unreadable"
+        },
+        "fields": {}
+      }
+    },
+    {
+      "case_id": "case_03",
+      "scenario": "skewed",
+      "input_file": "sample_input/marksheet_03.pdf",
+      "expected_decision": "ACCEPT",
+      "expected_reason_codes": [],
+      "classification": {
+        "label": "academic_marksheet"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": "Kabir Nair",
+        "student_id": "STU-2026-002",
+        "institution_name": "Northfield Demonstration Academy",
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": 320,
+        "total_max": 400,
+        "percentage": 80.0,
+        "page_number": 1,
+        "stated_total_pages": 1,
+        "declared_total_credits": 14,
+        "subjects": [
+          {
+            "subject_name": "English",
+            "max_marks": 100,
+            "obtained_marks": 76,
+            "credits": 3
+          },
+          {
+            "subject_name": "Mathematics",
+            "max_marks": 100,
+            "obtained_marks": 88,
+            "credits": 4
+          },
+          {
+            "subject_name": "Science",
+            "max_marks": 100,
+            "obtained_marks": 82,
+            "credits": 4
+          },
+          {
+            "subject_name": "Computer Science",
+            "max_marks": 100,
+            "obtained_marks": 74,
+            "credits": 3
+          }
+        ]
+      },
+      "evidence": {
+        "document": {
+          "legibility": "clear"
+        },
+        "fields": {
+          "student_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student Name: Kabir Nair\"",
+            "value": "Kabir Nair"
+          },
+          "student_id": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student ID / Roll No: STU-2026-002\"",
+            "value": "STU-2026-002"
+          },
+          "institution_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Northfield Demonstration Academy\"",
+            "value": "Northfield Demonstration Academy"
+          },
+          "total_obtained": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Marks Obtained: 320\"",
+            "value": 320
+          },
+          "total_max": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Maximum Total Marks: 400\"",
+            "value": 400
+          },
+          "percentage": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Percentage: 80.00%\"",
+            "value": 80.0
+          },
+          "page_number": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "stated_total_pages": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "declared_total_credits": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Credits: 14\"",
+            "value": 14
+          },
+          "subjects[0]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 1 is visible"
+          },
+          "subjects[1]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 2 is visible"
+          },
+          "subjects[2]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 3 is visible"
+          },
+          "subjects[3]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 4 is visible"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "case_04",
+      "scenario": "missing_student_id",
+      "input_file": "sample_input/marksheet_04.pdf",
+      "expected_decision": "SEND_FOR_REVIEW",
+      "expected_reason_codes": [
+        "identity.required_missing",
+        "evidence.missing"
+      ],
+      "classification": {
+        "label": "academic_marksheet"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": "Meera Iyer",
+        "student_id": null,
+        "institution_name": "Northfield Demonstration Academy",
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": 300,
+        "total_max": 400,
+        "percentage": 75.0,
+        "page_number": 1,
+        "stated_total_pages": 1,
+        "declared_total_credits": 10,
+        "subjects": [
+          {
+            "subject_name": "English",
+            "max_marks": 100,
+            "obtained_marks": 80,
+            "credits": 2
+          },
+          {
+            "subject_name": "Mathematics",
+            "max_marks": 100,
+            "obtained_marks": 70,
+            "credits": 3
+          },
+          {
+            "subject_name": "Science",
+            "max_marks": 100,
+            "obtained_marks": 75,
+            "credits": 3
+          },
+          {
+            "subject_name": "Social Studies",
+            "max_marks": 100,
+            "obtained_marks": 75,
+            "credits": 2
+          }
+        ]
+      },
+      "evidence": {
+        "document": {
+          "legibility": "clear"
+        },
+        "fields": {
+          "student_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student Name: Meera Iyer\"",
+            "value": "Meera Iyer"
+          },
+          "student_id": {
+            "status": "missing",
+            "readability": "clear",
+            "page_number": 1,
+            "evidence_text": "student_id is not printed on the page"
+          },
+          "institution_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Northfield Demonstration Academy\"",
+            "value": "Northfield Demonstration Academy"
+          },
+          "total_obtained": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Marks Obtained: 300\"",
+            "value": 300
+          },
+          "total_max": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Maximum Total Marks: 400\"",
+            "value": 400
+          },
+          "percentage": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Percentage: 75.00%\"",
+            "value": 75.0
+          },
+          "page_number": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "stated_total_pages": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "declared_total_credits": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Credits: 10\"",
+            "value": 10
+          },
+          "subjects[0]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 1 is visible"
+          },
+          "subjects[1]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 2 is visible"
+          },
+          "subjects[2]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 3 is visible"
+          },
+          "subjects[3]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 4 is visible"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "case_05",
+      "scenario": "incorrect_subject_total",
+      "input_file": "sample_input/marksheet_05.pdf",
+      "expected_decision": "SEND_FOR_REVIEW",
+      "expected_reason_codes": [
+        "totals.mismatch"
+      ],
+      "classification": {
+        "label": "academic_marksheet"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": "Rohan Das",
+        "student_id": "STU-2026-004",
+        "institution_name": "Northfield Demonstration Academy",
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": 349,
+        "total_max": 400,
+        "percentage": 87.25,
+        "page_number": 1,
+        "stated_total_pages": 1,
+        "declared_total_credits": 10,
+        "subjects": [
+          {
+            "subject_name": "English",
+            "max_marks": 100,
+            "obtained_marks": 88,
+            "credits": 2
+          },
+          {
+            "subject_name": "Mathematics",
+            "max_marks": 100,
+            "obtained_marks": 91,
+            "credits": 3
+          },
+          {
+            "subject_name": "Science",
+            "max_marks": 100,
+            "obtained_marks": 79,
+            "credits": 3
+          },
+          {
+            "subject_name": "Social Studies",
+            "max_marks": 100,
+            "obtained_marks": 81,
+            "credits": 2
+          }
+        ]
+      },
+      "evidence": {
+        "document": {
+          "legibility": "clear"
+        },
+        "fields": {
+          "student_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student Name: Rohan Das\"",
+            "value": "Rohan Das"
+          },
+          "student_id": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student ID / Roll No: STU-2026-004\"",
+            "value": "STU-2026-004"
+          },
+          "institution_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Northfield Demonstration Academy\"",
+            "value": "Northfield Demonstration Academy"
+          },
+          "total_obtained": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Marks Obtained: 349\"",
+            "value": 349
+          },
+          "total_max": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Maximum Total Marks: 400\"",
+            "value": 400
+          },
+          "percentage": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Percentage: 87.25%\"",
+            "value": 87.25
+          },
+          "page_number": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "stated_total_pages": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "declared_total_credits": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Credits: 10\"",
+            "value": 10
+          },
+          "subjects[0]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 1 is visible"
+          },
+          "subjects[1]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 2 is visible"
+          },
+          "subjects[2]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 3 is visible"
+          },
+          "subjects[3]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 4 is visible"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "case_06",
+      "scenario": "incorrect_percentage",
+      "input_file": "sample_input/marksheet_06.pdf",
+      "expected_decision": "SEND_FOR_REVIEW",
+      "expected_reason_codes": [
+        "percentage.mismatch"
+      ],
+      "classification": {
+        "label": "academic_marksheet"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": "Priya Sen",
+        "student_id": "STU-2026-005",
+        "institution_name": "Northfield Demonstration Academy",
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": 330,
+        "total_max": 400,
+        "percentage": 88.5,
+        "page_number": 1,
+        "stated_total_pages": 1,
+        "declared_total_credits": 12,
+        "subjects": [
+          {
+            "subject_name": "English",
+            "max_marks": 100,
+            "obtained_marks": 84,
+            "credits": 3
+          },
+          {
+            "subject_name": "Mathematics",
+            "max_marks": 100,
+            "obtained_marks": 90,
+            "credits": 3
+          },
+          {
+            "subject_name": "Science",
+            "max_marks": 100,
+            "obtained_marks": 76,
+            "credits": 3
+          },
+          {
+            "subject_name": "History",
+            "max_marks": 100,
+            "obtained_marks": 80,
+            "credits": 3
+          }
+        ]
+      },
+      "evidence": {
+        "document": {
+          "legibility": "clear"
+        },
+        "fields": {
+          "student_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student Name: Priya Sen\"",
+            "value": "Priya Sen"
+          },
+          "student_id": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student ID / Roll No: STU-2026-005\"",
+            "value": "STU-2026-005"
+          },
+          "institution_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Northfield Demonstration Academy\"",
+            "value": "Northfield Demonstration Academy"
+          },
+          "total_obtained": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Marks Obtained: 330\"",
+            "value": 330
+          },
+          "total_max": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Maximum Total Marks: 400\"",
+            "value": 400
+          },
+          "percentage": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Percentage: 88.50%\"",
+            "value": 88.5
+          },
+          "page_number": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "stated_total_pages": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "declared_total_credits": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Credits: 12\"",
+            "value": 12
+          },
+          "subjects[0]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 1 is visible"
+          },
+          "subjects[1]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 2 is visible"
+          },
+          "subjects[2]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 3 is visible"
+          },
+          "subjects[3]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 4 is visible"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "case_07",
+      "scenario": "conflicting_student_identity",
+      "input_file": "sample_input/marksheet_07.pdf",
+      "expected_decision": "SEND_FOR_REVIEW",
+      "expected_reason_codes": [
+        "identity.secondary_conflict",
+        "identity.secondary_conflict"
+      ],
+      "classification": {
+        "label": "academic_marksheet"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": "Arjun Rao",
+        "student_id": "STU-2026-006",
+        "institution_name": "Northfield Demonstration Academy",
+        "secondary_student_name": "Arjun Rau",
+        "secondary_student_id": "STU-2026-016",
+        "total_obtained": 360,
+        "total_max": 400,
+        "percentage": 90.0,
+        "page_number": 1,
+        "stated_total_pages": 1,
+        "declared_total_credits": 12,
+        "subjects": [
+          {
+            "subject_name": "English",
+            "max_marks": 100,
+            "obtained_marks": 90,
+            "credits": 3
+          },
+          {
+            "subject_name": "Mathematics",
+            "max_marks": 100,
+            "obtained_marks": 94,
+            "credits": 3
+          },
+          {
+            "subject_name": "Science",
+            "max_marks": 100,
+            "obtained_marks": 86,
+            "credits": 3
+          },
+          {
+            "subject_name": "Computer Science",
+            "max_marks": 100,
+            "obtained_marks": 90,
+            "credits": 3
+          }
+        ]
+      },
+      "evidence": {
+        "document": {
+          "legibility": "clear"
+        },
+        "fields": {
+          "student_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student Name: Arjun Rao\"",
+            "value": "Arjun Rao"
+          },
+          "student_id": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student ID / Roll No: STU-2026-006\"",
+            "value": "STU-2026-006"
+          },
+          "institution_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Northfield Demonstration Academy\"",
+            "value": "Northfield Demonstration Academy"
+          },
+          "total_obtained": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Marks Obtained: 360\"",
+            "value": 360
+          },
+          "total_max": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Maximum Total Marks: 400\"",
+            "value": 400
+          },
+          "percentage": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Percentage: 90.00%\"",
+            "value": 90.0
+          },
+          "page_number": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "stated_total_pages": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "declared_total_credits": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Credits: 12\"",
+            "value": 12
+          },
+          "secondary_student_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Office Register Name: Arjun Rau\"",
+            "value": "Arjun Rau"
+          },
+          "secondary_student_id": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Office Register Student ID: STU-2026-016\"",
+            "value": "STU-2026-016"
+          },
+          "subjects[0]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 1 is visible"
+          },
+          "subjects[1]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 2 is visible"
+          },
+          "subjects[2]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 3 is visible"
+          },
+          "subjects[3]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 4 is visible"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "case_08",
+      "scenario": "missing_page",
+      "input_file": "sample_input/marksheet_08.pdf",
+      "expected_decision": "SEND_FOR_REVIEW",
+      "expected_reason_codes": [
+        "completeness.missing_page"
+      ],
+      "classification": {
+        "label": "academic_marksheet"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": "Sana Khan",
+        "student_id": "STU-2026-007",
+        "institution_name": "Northfield Demonstration Academy",
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": 320,
+        "total_max": 400,
+        "percentage": 80.0,
+        "page_number": 1,
+        "stated_total_pages": 2,
+        "declared_total_credits": 12,
+        "subjects": [
+          {
+            "subject_name": "English",
+            "max_marks": 100,
+            "obtained_marks": 82,
+            "credits": 3
+          },
+          {
+            "subject_name": "Mathematics",
+            "max_marks": 100,
+            "obtained_marks": 80,
+            "credits": 3
+          },
+          {
+            "subject_name": "Science",
+            "max_marks": 100,
+            "obtained_marks": 78,
+            "credits": 3
+          },
+          {
+            "subject_name": "Economics",
+            "max_marks": 100,
+            "obtained_marks": 80,
+            "credits": 3
+          }
+        ]
+      },
+      "evidence": {
+        "document": {
+          "legibility": "clear"
+        },
+        "fields": {
+          "student_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student Name: Sana Khan\"",
+            "value": "Sana Khan"
+          },
+          "student_id": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student ID / Roll No: STU-2026-007\"",
+            "value": "STU-2026-007"
+          },
+          "institution_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Northfield Demonstration Academy\"",
+            "value": "Northfield Demonstration Academy"
+          },
+          "total_obtained": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Marks Obtained: 320\"",
+            "value": 320
+          },
+          "total_max": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Maximum Total Marks: 400\"",
+            "value": 400
+          },
+          "percentage": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Percentage: 80.00%\"",
+            "value": 80.0
+          },
+          "page_number": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 2\"",
+            "value": 1
+          },
+          "stated_total_pages": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 2\"",
+            "value": 2
+          },
+          "declared_total_credits": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Credits: 12\"",
+            "value": 12
+          },
+          "subjects[0]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 1 is visible"
+          },
+          "subjects[1]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 2 is visible"
+          },
+          "subjects[2]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 3 is visible"
+          },
+          "subjects[3]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 4 is visible"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "case_09",
+      "scenario": "unrelated_document",
+      "input_file": "sample_input/marksheet_09.pdf",
+      "expected_decision": "ABSTAIN",
+      "expected_reason_codes": [
+        "classification.unrelated_document"
+      ],
+      "classification": {
+        "label": "unrelated_document"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": null,
+        "student_id": null,
+        "institution_name": null,
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": null,
+        "total_max": null,
+        "percentage": null,
+        "page_number": null,
+        "stated_total_pages": null,
+        "declared_total_credits": null,
+        "subjects": []
+      },
+      "evidence": {
+        "document": {
+          "legibility": "clear"
+        },
+        "fields": {}
+      }
+    },
+    {
+      "case_id": "case_10",
+      "scenario": "difficult_to_read_marks",
+      "input_file": "sample_input/marksheet_10.pdf",
+      "expected_decision": "SEND_FOR_REVIEW",
+      "expected_reason_codes": [
+        "evidence.document_low_legibility",
+        "evidence.uncertain",
+        "evidence.unclear_readability",
+        "evidence.low_confidence"
+      ],
+      "classification": {
+        "label": "academic_marksheet"
+      },
+      "page_count": 1,
+      "extraction": {
+        "student_name": "Vikram Joshi",
+        "student_id": "STU-2026-010",
+        "institution_name": "Northfield Demonstration Academy",
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": 320,
+        "total_max": 400,
+        "percentage": 80.0,
+        "page_number": 1,
+        "stated_total_pages": 1,
+        "declared_total_credits": 12,
+        "subjects": [
+          {
+            "subject_name": "English",
+            "max_marks": 100,
+            "obtained_marks": 78,
+            "credits": 3
+          },
+          {
+            "subject_name": "Mathematics",
+            "max_marks": 100,
+            "obtained_marks": 84,
+            "credits": 3
+          },
+          {
+            "subject_name": "Science",
+            "max_marks": 100,
+            "obtained_marks": 80,
+            "credits": 3
+          },
+          {
+            "subject_name": "Geography",
+            "max_marks": 100,
+            "obtained_marks": 78,
+            "credits": 3
+          }
+        ]
+      },
+      "evidence": {
+        "document": {
+          "legibility": "low"
+        },
+        "fields": {
+          "student_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student Name: Vikram Joshi\"",
+            "value": "Vikram Joshi"
+          },
+          "student_id": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Student ID / Roll No: STU-2026-010\"",
+            "value": "STU-2026-010"
+          },
+          "institution_name": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Northfield Demonstration Academy\"",
+            "value": "Northfield Demonstration Academy"
+          },
+          "total_obtained": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Marks Obtained: 320\"",
+            "value": 320
+          },
+          "total_max": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Maximum Total Marks: 400\"",
+            "value": 400
+          },
+          "percentage": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Percentage: 80.00%\"",
+            "value": 80.0
+          },
+          "page_number": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "stated_total_pages": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Page 1 of 1\"",
+            "value": 1
+          },
+          "declared_total_credits": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: \"Total Credits: 12\"",
+            "value": 12
+          },
+          "subjects[0]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 1 is visible"
+          },
+          "subjects[1]": {
+            "status": "uncertain",
+            "readability": "low",
+            "confidence": "0.55",
+            "page_number": 1,
+            "evidence_text": "page 1: obtained marks in this row are difficult to read"
+          },
+          "subjects[2]": {
+            "status": "uncertain",
+            "readability": "low",
+            "confidence": "0.55",
+            "page_number": 1,
+            "evidence_text": "page 1: obtained marks in this row are difficult to read"
+          },
+          "subjects[3]": {
+            "status": "present",
+            "readability": "clear",
+            "confidence": "0.99",
+            "page_number": 1,
+            "evidence_text": "page 1: subject row 4 is visible"
+          }
+        }
+      }
+    }
+  ]
+}
