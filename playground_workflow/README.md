@@ -6,11 +6,15 @@ reading. It includes the importable workflow JSON, prompt policies,
 deterministic validation logic, ten synthetic marksheet PDFs with isolated
 ground truth, and schema/connection verifiers and tests.
 
-**Important boundary:** no authenticated Playground session or live Patram 1.5
-inference was available while producing this artifact. The expected decisions
-below come from deterministic Python validation and production-JavaScript
-formula/check evaluation over synthetic recorded observations. They are not
-claims of live Patram extraction accuracy or benchmark results.
+**Important boundary:** the expected decisions below come from deterministic
+Python validation and production-JavaScript formula/check evaluation over
+synthetic recorded observations, not from a benchmark of live Patram 1.5
+accuracy. One operator-run Playground result for the clean synthetic fixture is
+saved under `workflow_result/`. It confirmed live Patram extraction matched the
+clean fixture observation and exposed a Playground extraction-normalisation
+detail (the literal string `"none"` becomes a `null` fact), which has been
+fixed in the evidence hints/checks. The saved result predates that fix and is
+not a claim of broad live accuracy or benchmark results.
 
 ## Contents
 
@@ -29,9 +33,11 @@ playground_workflow/
 │   └── verify_workflow.py            # Static schema/connection verifier
 ├── sample_input/
 │   └── marksheet_01.pdf … marksheet_10.pdf   # Synthetic documents
-└── sample_expected_output/
-    ├── ground_truth.json             # Isolated expectations (never model input)
-    └── README.md
+├── sample_expected_output/
+│   ├── ground_truth.json             # Isolated expectations (never model input)
+│   └── README.md
+└── workflow_result/
+    └── DocTrust-academic-marksheet-verification.json  # One saved operator Playground run
 ```
 
 ## Workflow stages

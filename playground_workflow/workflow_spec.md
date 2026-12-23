@@ -23,17 +23,20 @@ Playground supports client-side workflow import and export:
 - Client state is held in browser `localStorage` (`studio_workflows` and the
   draft key `patram15.builder.draft`). No server-side workflow upload is needed
   for import.
-- The `/vision` route is login-gated; without credentials the builder cannot be
-  operated or live-run. The artifact was therefore verified with the production
-  JavaScript parser/validator/evaluator functions plus unauthenticated UI
-  inspection rather than by claiming an authenticated live run.
+- The `/vision` route is login-gated; the artifact was initially verified with
+  the production JavaScript parser/validator/evaluator functions plus
+  unauthenticated UI inspection. An authenticated operator run on the clean
+  synthetic fixture was later saved to
+  `workflow_result/DocTrust-academic-marksheet-verification.json`; that single
+  run is real Patram 1.5 output, not a benchmark.
 - `playground_workflow/validation/verify_workflow.py` repeats deterministic
   schema and connection checks locally for the repository CI/test suite.
 
 The production parser accepted `workflow.json` with no import problems, and the
 runtime block/connection validator reported no problems when `input_document`
-was bound to an uploaded file. No claim of live Patram inference success is
-made here.
+was bound to an uploaded file. The saved live clean-case run is discussed in
+section 11; its discovery about `"none"` fact normalisation is incorporated in
+the current workflow schema and checks.
 
 ## 2. Top-level artifact shape
 
@@ -201,6 +204,24 @@ policy and field schema are in `prompts/evidence_verification.txt`. A model's
 own confidence score is never accepted as proof: evidence must include a page
 reference and visible supporting text, and human review remains mandatory.
 
+### Playground extraction normalisation of clear-state strings
+
+Playground normalises extracted string facts before storing them. Its
+normalisation treats blank values and the literal tokens `null`, `none`,
+`n/a`, `na`, `nil`, `-`, and `--` as `null`. Consequently, asking Patram to
+answer `"none"` for "no conflict" or "no uncertain fields" causes the stored
+fact to be `null`, which the evidence checks correctly treat as missing
+evidence and route to review. The workflow therefore asks for non-null phrases:
+
+- `evidence_conflicts`: reply exactly `no conflict found` when clear; the
+  check accepts a value containing `no conflict` or `no contradict`.
+- `low_confidence_fields`: reply exactly `no uncertain fields` when clear; the
+  check accepts a value containing `no uncertain` or `no low`.
+
+The check formulas deliberately do not accept the literal `"none"` string; a
+`null`/missing value must continue to produce a review flag rather than being
+silently treated as clear.
+
 Known limitations of this Playground representation:
 
 - Derived legibility/confidence-like assessments are requested through typed
@@ -344,6 +365,33 @@ production JavaScript module:
    evaluator; all ten computed the expected `decision.decision` values.
 
 Those ten recorded fact sets are **synthetic validation/formula checks**, not
-live Patram 1.5 inference outputs. Live extraction accuracy, latency, and
-review rates remain unmeasured until the workflow is run with an authenticated
-Patram 1.5 endpoint.
+live Patram 1.5 inference outputs.
+
+### Saved operator Playground run
+
+The operator ran the workflow on the clean synthetic fixture (`marksheet_01`)
+in an authenticated BharatGen Playground session and saved the result as
+`workflow_result/DocTrust-academic-marksheet-verification.json`. Findings from
+that real run:
+
+- All document, parse, classification, extraction, and validation stages ran
+  with Patram 1.5 and returned status `done` with no errors.
+- Classification was `academic_marksheet`.
+- The live `extract_marksheet` facts matched the clean ground-truth extraction
+  exactly, including all four subject rows and totals.
+- Every deterministic validation calc fact was `0` (`validation_violation: 0`).
+- Evidence quotes and `document_legibility: "clear"` were present and correct.
+- The extraction text contained `"evidence_conflicts": "none"` and
+  `"low_confidence_fields": "none"`, but Playground's extraction normaliser
+  stored both facts as `null`. The pre-fix check formulas therefore flagged
+  `evidence_conflicts_found: 1`, `low_confidence_reported: 1`,
+  `evidence_violation: 2`, and computed `decision: "SEND_FOR_REVIEW"`.
+- The operator approved the `human_review` block (`approved: true`,
+  `outcome: "approve"`).
+
+The workflow and prompt files have been updated to use the non-null clear-state
+phrases described in section 6, and regression tests assert that these phrases
+are used and that `"none"` is not accepted by the formulas. The saved result
+predates this fix; a fresh live run of the clean fixture is required to verify
+that its computed decision becomes `ACCEPT`. This single result does not
+establish live accuracy, latency, or review rates across the ten cases.

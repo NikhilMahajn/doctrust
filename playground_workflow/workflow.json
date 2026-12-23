@@ -391,12 +391,12 @@
         {
           "key": "evidence_conflicts",
           "kind": "str",
-          "hint": "Describe any contradictory identity values or conflicting evidence, naming the conflicting fields and visible text; reply exactly 'none' when no conflict is visible. Do not invent conflicts."
+          "hint": "Describe any contradictory identity values or conflicting evidence, naming the conflicting fields and visible text; when no conflict is visible reply exactly 'no conflict found'. Do not invent conflicts."
         },
         {
           "key": "low_confidence_fields",
           "kind": "str",
-          "hint": "List the field names whose reading is uncertain or difficult to read, with the visible reason; reply exactly 'none' when every required reading is clear. Model confidence alone is not proof."
+          "hint": "List the field names whose reading is uncertain or difficult to read, with the visible reason; when every required reading is clear reply exactly 'no uncertain fields'. Model confidence alone is not proof."
         }
       ],
       "when": null,
@@ -565,7 +565,7 @@
           "value2": "",
           "other": "",
           "severity": "flag",
-          "calc": "if(howmany(has(extract_evidence.evidence_conflicts, \"none\"), has(extract_evidence.evidence_conflicts, \"no conflict\"), has(extract_evidence.evidence_conflicts, \"no contradict\")) > 0, 0, 1)",
+          "calc": "if(howmany(has(extract_evidence.evidence_conflicts, \"no conflict\"), has(extract_evidence.evidence_conflicts, \"no contradict\")) > 0, 0, 1)",
           "key": "evidence_conflicts_found",
           "label": "No conflicting identity or evidence values reported"
         },
@@ -577,7 +577,7 @@
           "value2": "",
           "other": "",
           "severity": "flag",
-          "calc": "if(howmany(has(extract_evidence.low_confidence_fields, \"none\"), has(extract_evidence.low_confidence_fields, \"no low\"), has(extract_evidence.low_confidence_fields, \"no uncertain\")) > 0, 0, 1)",
+          "calc": "if(howmany(has(extract_evidence.low_confidence_fields, \"no low\"), has(extract_evidence.low_confidence_fields, \"no uncertain\")) > 0, 0, 1)",
           "key": "low_confidence_reported",
           "label": "No difficult-to-read or uncertain field reported"
         },

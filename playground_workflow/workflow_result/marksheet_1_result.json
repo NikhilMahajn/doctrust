@@ -1,0 +1,526 @@
+{
+  "workflow": "DocTrust academic marksheet verification",
+  "ranAt": "2026-12-23T11:43:34.496Z",
+  "decision": {
+    "outcome": {
+      "status": "approve",
+      "title": "Passes every check",
+      "summary": "All 31 checks passed."
+    },
+    "rules": [
+      {
+        "id": "identity-required",
+        "label": "Required identity fields present equals 0",
+        "status": "pass",
+        "detail": "Required identity fields present is 0."
+      },
+      {
+        "id": "totals-required",
+        "label": "Required total and percentage fields present equals 0",
+        "status": "pass",
+        "detail": "Required total and percentage fields present is 0."
+      },
+      {
+        "id": "total-within-max",
+        "label": "Total obtained is non-negative and not above total maximum equals 0",
+        "status": "pass",
+        "detail": "Total obtained is non-negative and not above total maximum is 0."
+      },
+      {
+        "id": "subjects-present",
+        "label": "Subject marks rows present equals 0",
+        "status": "pass",
+        "detail": "Subject marks rows present is 0."
+      },
+      {
+        "id": "subjects-complete",
+        "label": "Every subject row has name, maximum marks and obtained marks equals 0",
+        "status": "pass",
+        "detail": "Every subject row has name, maximum marks and obtained marks is 0."
+      },
+      {
+        "id": "subject-marks-valid",
+        "label": "Subject marks are non-negative and obtained marks do not exceed maximum marks equals 0",
+        "status": "pass",
+        "detail": "Subject marks are non-negative and obtained marks do not exceed maximum marks is 0."
+      },
+      {
+        "id": "subject-obtained-total",
+        "label": "Subject obtained marks sum equals declared total obtained equals 0",
+        "status": "pass",
+        "detail": "Subject obtained marks sum equals declared total obtained is 0."
+      },
+      {
+        "id": "subject-max-total",
+        "label": "Subject maximum marks sum equals declared total maximum equals 0",
+        "status": "pass",
+        "detail": "Subject maximum marks sum equals declared total maximum is 0."
+      },
+      {
+        "id": "percentage-matches",
+        "label": "Percentage is within 0-100 and matches declared totals equals 0",
+        "status": "pass",
+        "detail": "Percentage is within 0-100 and matches declared totals is 0."
+      },
+      {
+        "id": "page-complete",
+        "label": "Printed page number is present and matches stated total pages equals 0",
+        "status": "pass",
+        "detail": "Printed page number is present and matches stated total pages is 0."
+      },
+      {
+        "id": "secondary-name",
+        "label": "Secondary student name does not conflict with primary student name equals 0",
+        "status": "pass",
+        "detail": "Secondary student name does not conflict with primary student name is 0."
+      },
+      {
+        "id": "secondary-id",
+        "label": "Secondary student ID does not conflict with primary student ID equals 0",
+        "status": "pass",
+        "detail": "Secondary student ID does not conflict with primary student ID is 0."
+      },
+      {
+        "id": "credits-total",
+        "label": "Declared total credits, when present, matches subject credits equals 0",
+        "status": "pass",
+        "detail": "Declared total credits, when present, matches subject credits is 0."
+      },
+      {
+        "id": "validation-aggregate",
+        "label": "All deterministic marksheet validation checks pass equals 0",
+        "status": "pass",
+        "detail": "All deterministic marksheet validation checks pass is 0."
+      },
+      {
+        "id": "legibility-unreadable",
+        "label": "Document is not unreadable equals 0",
+        "status": "pass",
+        "detail": "Document is not unreadable is 0."
+      },
+      {
+        "id": "legibility-clear",
+        "label": "Document legibility is clear equals 0",
+        "status": "pass",
+        "detail": "Document legibility is clear is 0."
+      },
+      {
+        "id": "evidence_student_name-present",
+        "label": "Evidence quote present for evidence_student_name equals 0",
+        "status": "pass",
+        "detail": "Evidence quote present for evidence_student_name is 0."
+      },
+      {
+        "id": "evidence_student_id-present",
+        "label": "Evidence quote present for evidence_student_id equals 0",
+        "status": "pass",
+        "detail": "Evidence quote present for evidence_student_id is 0."
+      },
+      {
+        "id": "evidence_institution_name-present",
+        "label": "Evidence quote present for evidence_institution_name equals 0",
+        "status": "pass",
+        "detail": "Evidence quote present for evidence_institution_name is 0."
+      },
+      {
+        "id": "evidence_total_obtained-present",
+        "label": "Evidence quote present for evidence_total_obtained equals 0",
+        "status": "pass",
+        "detail": "Evidence quote present for evidence_total_obtained is 0."
+      },
+      {
+        "id": "evidence_total_max-present",
+        "label": "Evidence quote present for evidence_total_max equals 0",
+        "status": "pass",
+        "detail": "Evidence quote present for evidence_total_max is 0."
+      },
+      {
+        "id": "evidence_percentage-present",
+        "label": "Evidence quote present for evidence_percentage equals 0",
+        "status": "pass",
+        "detail": "Evidence quote present for evidence_percentage is 0."
+      },
+      {
+        "id": "evidence_subjects-present",
+        "label": "Evidence quote present for evidence_subjects equals 0",
+        "status": "pass",
+        "detail": "Evidence quote present for evidence_subjects is 0."
+      },
+      {
+        "id": "evidence_page_marker-present",
+        "label": "Evidence quote present for evidence_page_marker equals 0",
+        "status": "pass",
+        "detail": "Evidence quote present for evidence_page_marker is 0."
+      },
+      {
+        "id": "evidence-credits-present",
+        "label": "Evidence quote present for declared credits when credits are present equals 0",
+        "status": "pass",
+        "detail": "Evidence quote present for declared credits when credits are present is 0."
+      },
+      {
+        "id": "evidence-conflicts",
+        "label": "No conflicting identity or evidence values reported equals 0",
+        "status": "pass",
+        "detail": "No conflicting identity or evidence values reported is 0."
+      },
+      {
+        "id": "evidence-low-confidence",
+        "label": "No difficult-to-read or uncertain field reported equals 0",
+        "status": "pass",
+        "detail": "No difficult-to-read or uncertain field reported is 0."
+      },
+      {
+        "id": "evidence-aggregate",
+        "label": "All evidence verification checks pass equals 0",
+        "status": "pass",
+        "detail": "All evidence verification checks pass is 0."
+      },
+      {
+        "id": "abstain-check",
+        "label": "No abstention condition applies equals 0",
+        "status": "pass",
+        "detail": "No abstention condition applies is 0."
+      },
+      {
+        "id": "review-check",
+        "label": "No validation or evidence violation requires human review equals 0",
+        "status": "pass",
+        "detail": "No validation or evidence violation requires human review is 0."
+      },
+      {
+        "id": "decision-value",
+        "label": "Final decision is ACCEPT equals ACCEPT",
+        "status": "pass",
+        "detail": "Final decision is ACCEPT is ACCEPT."
+      }
+    ],
+    "figures": [
+      {
+        "label": "Required identity fields present",
+        "value": "0"
+      },
+      {
+        "label": "Required total and percentage fields present",
+        "value": "0"
+      },
+      {
+        "label": "Total obtained is non-negative and not above total maximum",
+        "value": "0"
+      },
+      {
+        "label": "Subject marks rows present",
+        "value": "0"
+      },
+      {
+        "label": "Every subject row has name, maximum marks and obtained marks",
+        "value": "0"
+      },
+      {
+        "label": "Subject marks are non-negative and obtained marks do not exceed maximum marks",
+        "value": "0"
+      },
+      {
+        "label": "Subject obtained marks sum equals declared total obtained",
+        "value": "0"
+      },
+      {
+        "label": "Subject maximum marks sum equals declared total maximum",
+        "value": "0"
+      },
+      {
+        "label": "Percentage is within 0-100 and matches declared totals",
+        "value": "0"
+      },
+      {
+        "label": "Printed page number is present and matches stated total pages",
+        "value": "0"
+      },
+      {
+        "label": "Secondary student name does not conflict with primary student name",
+        "value": "0"
+      },
+      {
+        "label": "Secondary student ID does not conflict with primary student ID",
+        "value": "0"
+      },
+      {
+        "label": "Declared total credits, when present, matches subject credits",
+        "value": "0"
+      },
+      {
+        "label": "All deterministic marksheet validation checks pass",
+        "value": "0"
+      },
+      {
+        "label": "Document is not unreadable",
+        "value": "0"
+      },
+      {
+        "label": "Document legibility is clear",
+        "value": "0"
+      },
+      {
+        "label": "Evidence quote present for evidence_student_name",
+        "value": "0"
+      },
+      {
+        "label": "Evidence quote present for evidence_student_id",
+        "value": "0"
+      },
+      {
+        "label": "Evidence quote present for evidence_institution_name",
+        "value": "0"
+      },
+      {
+        "label": "Evidence quote present for evidence_total_obtained",
+        "value": "0"
+      },
+      {
+        "label": "Evidence quote present for evidence_total_max",
+        "value": "0"
+      },
+      {
+        "label": "Evidence quote present for evidence_percentage",
+        "value": "0"
+      },
+      {
+        "label": "Evidence quote present for evidence_subjects",
+        "value": "0"
+      },
+      {
+        "label": "Evidence quote present for evidence_page_marker",
+        "value": "0"
+      },
+      {
+        "label": "Evidence quote present for declared credits when credits are present",
+        "value": "0"
+      },
+      {
+        "label": "No conflicting identity or evidence values reported",
+        "value": "0"
+      },
+      {
+        "label": "No difficult-to-read or uncertain field reported",
+        "value": "0"
+      },
+      {
+        "label": "All evidence verification checks pass",
+        "value": "0"
+      },
+      {
+        "label": "No abstention condition applies",
+        "value": "0"
+      },
+      {
+        "label": "No validation or evidence violation requires human review",
+        "value": "0"
+      },
+      {
+        "label": "Final decision is ACCEPT",
+        "value": "ACCEPT"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "input_document",
+      "title": "Input marksheet",
+      "type": "document",
+      "status": "done",
+      "facts": {
+        "is_expected": true,
+        "document_type": "Fictional sample marksheet",
+        "reason": "The footer explicitly states 'This is a fictional sample mark sheet.'"
+      },
+      "text": "{\n  \"is_expected\": true,\n  \"document_type\": \"Fictional sample marksheet\",\n  \"reason\": \"The footer explicitly states 'This is a fictional sample mark sheet.'\"\n}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "parse_document",
+      "title": "Parse page",
+      "type": "parse",
+      "status": "done",
+      "facts": {},
+      "text": "*Page 1*\n\n# Northfield Demonstration Academy\n## ACADEMIC MARKSHEET\nAnnual Examination 2026\n\n**Student Name:** Asha Verma\n**Student ID / Roll No:** STU-2026-001\n**Programme / Class:** Class XII (Science)\n**Examination:** Annual Examination 2026\n\n| Subject | Max Marks | Obtained Marks | Credits |\n| :--- | :--- | :--- | :--- |\n| English | 100 | 85 | 2 |\n| Mathematics | 100 | 92 | 3 |\n| Science | 100 | 78 | 3 |\n| Social Studies | 100 | 84 | 2 |\n\n**Total Marks Obtained:** 339\n**Maximum Total Marks:** 400\n**Percentage:** 84.75%\n**Total Credits:** 10\n\n*This is a fictional sample mark sheet.*\n\nPage 1 of 1\n",
+      "note": "Parsed 1 page as Markdown.",
+      "error": null
+    },
+    {
+      "id": "classify_document",
+      "title": "Classify document",
+      "type": "classify",
+      "status": "done",
+      "facts": {
+        "label": "academic_marksheet",
+        "labels": [
+          "academic_marksheet"
+        ],
+        "reason": "The page is headed 'ACADEMIC MARKSHEET' and lists a student's name, subjects, marks, and totals, matching the description of an academic marksheet."
+      },
+      "text": "{\n  \"label\": \"academic_marksheet\",\n  \"reason\": \"The page is headed 'ACADEMIC MARKSHEET' and lists a student's name, subjects, marks, and totals, matching the description of an academic marksheet.\"\n}",
+      "note": "Sorted as academic_marksheet.",
+      "error": null
+    },
+    {
+      "id": "extract_marksheet",
+      "title": "Extract marksheet fields",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "student_name": "Asha Verma",
+        "student_id": "STU-2026-001",
+        "institution_name": "Northfield Demonstration Academy",
+        "secondary_student_name": null,
+        "secondary_student_id": null,
+        "total_obtained": 339,
+        "total_max": 400,
+        "percentage": 84.75,
+        "page_number": 1,
+        "stated_total_pages": 1,
+        "declared_total_credits": 10,
+        "subjects": [
+          {
+            "subject_name": "English",
+            "max_marks": 100,
+            "obtained_marks": 85,
+            "credits": 2
+          },
+          {
+            "subject_name": "Mathematics",
+            "max_marks": 100,
+            "obtained_marks": 92,
+            "credits": 3
+          },
+          {
+            "subject_name": "Science",
+            "max_marks": 100,
+            "obtained_marks": 78,
+            "credits": 3
+          },
+          {
+            "subject_name": "Social Studies",
+            "max_marks": 100,
+            "obtained_marks": 84,
+            "credits": 2
+          }
+        ]
+      },
+      "text": "{\"student_name\": \"Asha Verma\", \"student_id\": \"STU-2026-001\", \"institution_name\": \"Northfield Demonstration Academy\", \"secondary_student_name\": null, \"secondary_student_id\": null, \"total_obtained\": 339, \"total_max\": 400, \"percentage\": 84.75, \"page_number\": 1, \"stated_total_pages\": 1, \"declared_total_credits\": 10}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "validate_marksheet",
+      "title": "Validate marksheet",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "required_identity_missing": 0,
+        "required_totals_missing": 0,
+        "total_obtained_within_max": 0,
+        "subject_rows_missing": 0,
+        "subject_columns_incomplete": 0,
+        "subject_marks_invalid": 0,
+        "subject_obtained_total_mismatch": 0,
+        "subject_max_total_mismatch": 0,
+        "percentage_mismatch": 0,
+        "page_incomplete": 0,
+        "secondary_name_conflict": 0,
+        "secondary_id_conflict": 0,
+        "credits_total_mismatch": 0,
+        "validation_violation": 0
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "extract_evidence",
+      "title": "Extract evidence checks",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "document_legibility": "clear",
+        "evidence_student_name": "page 1: \"Asha Verma\"",
+        "evidence_student_id": "page 1: \"STU-2026-001\"",
+        "evidence_institution_name": "page 1: \"Northfield Demonstration Academy\"",
+        "evidence_total_obtained": "page 1: \"339\"",
+        "evidence_total_max": "page 1: \"400\"",
+        "evidence_percentage": "page 1: \"84.75%\"",
+        "evidence_subjects": "page 1: \"English 100 85 2; Mathematics 100 92 3; Science 100 78 3; Social Studies 100 84 2\"",
+        "evidence_page_marker": "page 1: \"Page 1 of 1\"",
+        "evidence_credits": "page 1: \"10\"",
+        "evidence_conflicts": "no conflict found",
+        "low_confidence_fields": "no uncertain fields"
+      },
+      "text": "{\n  \"document_legibility\": \"clear\",\n  \"evidence_student_name\": \"page 1: \\\"Asha Verma\\\"\",\n  \"evidence_student_id\": \"page 1: \\\"STU-2026-001\\\"\",\n  \"evidence_institution_name\": \"page 1: \\\"Northfield Demonstration Academy\\\"\",\n  \"evidence_total_obtained\": \"page 1: \\\"339\\\"\",\n  \"evidence_total_max\": \"page 1: \\\"400\\\"\",\n  \"evidence_percentage\": \"page 1: \\\"84.75%\\\"\",\n  \"evidence_subjects\": \"page 1: \\\"English 100 85 2; Mathematics 100 92 3; Science 100 78 3; Social Studies 100 84 2\\\"\",\n  \"evidence_page_marker\": \"page 1: \\\"Page 1 of 1\\\"\",\n  \"evidence_credits\": \"page 1: \\\"10\\\"\",\n  \"evidence_conflicts\": \"no conflict found\",\n  \"low_confidence_fields\": \"no uncertain fields\"\n}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "evidence_review_notes",
+      "title": "Evidence verification notes",
+      "type": "followup",
+      "status": "done",
+      "facts": {},
+      "text": "Legibility: clear (all text on page 1 is fully readable; no low- or unreadable regions).\n\nVerification against the extracted JSON, field by field:\n\n- Student Name — page 1: \"Asha Verma\" → matches JSON \"Asha Verma\". Confident.\n- Student ID / Roll No — page 1: \"STU-2026-001\" → matches JSON \"STU-2026-001\". Confident.\n- Institution Name — page 1: \"Northfield Demonstration Academy\" → matches JSON \"Northfield Demonstration Academy\". Confident.\n- Secondary Student Name — page 1: no such field exists (only the primary \"Student Name\" line is present). → missing value (not a confident zero).\n- Secondary Student ID — page 1: no such field exists. → missing value (not a confident zero).\n- Total Obtained — page 1: \"339\" → matches JSON \"339\". Confident.\n- Total Max — page 1: \"400\" → matches JSON \"400\". Confident.\n- Percentage — page 1: \"84.75%\" → matches JSON \"84.75%\". Confident.\n- Page Number — page 1: \"Page 1 of 1\" → matches JSON \"page_number: 1\". Confident.\n- Stated Total Pages — page 1: \"Page 1 of 1\" → matches JSON \"stated_total_pages: 1\". Confident.\n- Declared Total Credits — page 1: \"10\" → matches JSON \"declared_total_credits: 10\". Confident.\n- Subjects — page 1: \"English 100 85 2; Mathematics 100 92 3; Science 100 78 3; Social Studies 100 84 2\" → matches JSON subject list exactly. Confident.\n- Evidence checks — page 1: \"This is a fictional sample mark sheet.\" → matches JSON \"This is a fictional sample mark sheet.\" Confident.\n\nNo contradictions, no low-confidence readings, no missing values beyond the two absent secondary fields, and no incomplete page (page 1 of 1 is complete).",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "verify_evidence",
+      "title": "Verify evidence",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "legibility_unreadable": 0,
+        "legibility_not_clear": 0,
+        "evidence_student_name_present": 0,
+        "evidence_student_id_present": 0,
+        "evidence_institution_name_present": 0,
+        "evidence_total_obtained_present": 0,
+        "evidence_total_max_present": 0,
+        "evidence_percentage_present": 0,
+        "evidence_subjects_present": 0,
+        "evidence_page_marker_present": 0,
+        "evidence_credits_present": 0,
+        "evidence_conflicts_found": 0,
+        "low_confidence_reported": 0,
+        "evidence_violation": 0
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "decision",
+      "title": "Final decision",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "abstain_required": 0,
+        "review_required": 0,
+        "decision": "ACCEPT"
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "human_review",
+      "title": "Human review",
+      "type": "review",
+      "status": "done",
+      "facts": {
+        "approved": true,
+        "outcome": "approve",
+        "edited": []
+      },
+      "text": "",
+      "note": "Approved by you.",
+      "error": null
+    }
+  ]
+}

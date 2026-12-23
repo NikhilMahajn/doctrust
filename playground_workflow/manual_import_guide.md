@@ -206,10 +206,13 @@ local OpenAI-compatible vLLM server:
    it must not be silently converted into `ACCEPT` or into a fabricated
    extraction.
 
-Because no credentials or live endpoint were available in this workspace, this
-guide does not claim that a live Patram request has already succeeded. The
-repository's local tests verify deterministic validation, schema/connection
-checks, fixture isolation, and synthetic expected decisions only.
+One operator-run Playground result for the clean synthetic fixture is saved at
+`playground_workflow/workflow_result/DocTrust-academic-marksheet-verification.json`.
+It contains real Patram 1.5 output for that single run and is not a benchmark.
+The repository's local tests verify deterministic validation, schema/connection
+checks, fixture isolation, and synthetic expected decisions; live results for
+the other nine cases should be recorded separately before making any accuracy
+or review-rate claim.
 
 ## 8. Troubleshooting
 
@@ -230,3 +233,9 @@ checks, fixture isolation, and synthetic expected decisions only.
   Patram returns `other`, `decision.decision` still becomes `ABSTAIN` because
   the classification is not `academic_marksheet`. Review the classification
   reason if this occurs.
+- **Clean case flagged for conflicts/low confidence:** check the saved
+  `extract_evidence.facts`. If the model wrote literal `none`, Playground
+  normalises it to `null` and the workflow conservatively reviews the case.
+  Re-import the current workflow, whose hints ask for `no conflict found` and
+  `no uncertain fields`, and rerun; do not remove the evidence flags or edit
+  facts to force acceptance.

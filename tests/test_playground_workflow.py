@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -111,6 +112,43 @@ def test_workflow_extract_schema_matches_prompt_fields(workflow: dict[str, Any])
     classification = blocks["classify_document"]
     assert classification["labels"] == ["academic_marksheet", "unrelated_document"]
     assert len(classification["descriptions"]) == len(classification["labels"])
+
+
+def test_evidence_clear_sentinels_survive_playground_fact_normalisation(
+    workflow: dict[str, Any],
+) -> None:
+    """Playground maps none/null-style extraction strings to null facts.
+
+    The evidence hints therefore ask for non-null phrases, and the check
+    formulas must accept those phrases rather than the literal 'none' string.
+    """
+
+    playground_null_marker = re.compile(r"^\s*(|null|none|n/a|na|nil|-|--)\s*$", re.I)
+    blocks = {block["id"]: block for block in workflow["blocks"]}
+    evidence_fields = {field["key"]: field["hint"] for field in blocks["extract_evidence"]["fields"]}
+
+    conflict_hint = evidence_fields["evidence_conflicts"]
+    low_confidence_hint = evidence_fields["low_confidence_fields"]
+    assert "no conflict found" in conflict_hint.casefold()
+    assert "no uncertain fields" in low_confidence_hint.casefold()
+    assert "reply exactly 'none'" not in conflict_hint.casefold()
+    assert "reply exactly 'none'" not in low_confidence_hint.casefold()
+    assert not playground_null_marker.fullmatch("no conflict found")
+    assert not playground_null_marker.fullmatch("no uncertain fields")
+
+    rules = {rule["id"]: rule["calc"] for rule in blocks["verify_evidence"]["rules"]}
+    assert 'has(extract_evidence.evidence_conflicts, "no conflict")' in rules["evidence-conflicts"]
+    assert 'has(extract_evidence.evidence_conflicts, "no contradict")' in rules["evidence-conflicts"]
+    assert 'has(extract_evidence.evidence_conflicts, "none")' not in rules["evidence-conflicts"]
+    assert 'has(extract_evidence.low_confidence_fields, "no uncertain")' in rules[
+        "evidence-low-confidence"
+    ]
+    assert 'has(extract_evidence.low_confidence_fields, "no low")' in rules[
+        "evidence-low-confidence"
+    ]
+    assert 'has(extract_evidence.low_confidence_fields, "none")' not in rules[
+        "evidence-low-confidence"
+    ]
 
 
 def test_workflow_does_not_reference_ground_truth_or_expected_output(
@@ -372,6 +410,8 @@ def test_extraction_and_evidence_prompts_match_workflow_field_names(
     )
     for field in blocks["extract_evidence"]["fields"]:
         assert field["key"] in evidence_prompt
+    assert "no conflict found" in evidence_prompt.casefold()
+    assert "no uncertain fields" in evidence_prompt.casefold()
     classification_prompt = (WORKFLOW_DIR / "prompts" / "classification.txt").read_text(
         encoding="utf-8"
     )
